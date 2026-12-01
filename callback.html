@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Authorization — MrZ_Dub Publisher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Authorization</h1>
+  <div id="out"><p>Waiting for the authorization response…</p></div>
+  <p class="note">This page only shows the code in your browser. Nothing is sent anywhere.</p>
+</main>
+<script>
+  var p = new URLSearchParams(location.search);
+  var out = document.getElementById('out');
+  out.textContent = '';
+  if (p.get('error')) {
+    var e = document.createElement('p');
+    e.textContent = 'Error: ' + p.get('error') + ' ' + (p.get('error_description') || '');
+    out.appendChild(e);
+  } else if (p.get('code')) {
+    var h = document.createElement('p');
+    h.textContent = 'Authorization code (copy it into the token script, it expires in a few minutes):';
+    var box = document.createElement('textarea');
+    box.readOnly = true; box.rows = 4; box.value = p.get('code');
+    var btn = document.createElement('button');
+    btn.textContent = 'Copy';
+    btn.onclick = function () { box.select(); navigator.clipboard.writeText(box.value); btn.textContent = 'Copied'; };
+    var s = document.createElement('p');
+    s.textContent = 'Scopes granted: ' + (p.get('scopes') || '—');
+    out.appendChild(h); out.appendChild(box); out.appendChild(btn); out.appendChild(s);
+  } else {
+    var n = document.createElement('p');
+    n.textContent = 'No code in the address. Start the login again.';
+    out.appendChild(n);
+  }
+</script>
+</body>
+</html>
